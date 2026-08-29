@@ -1,0 +1,14 @@
+# Ignore the virtual environment
+venv/
+.venv/
+env/
+rexss/rvenv/
+
+# Ignore local environment variables and secrets
+rexss/.env
+*.env
+.env.local
+
+# Ignore Python bytecode cache
+__pycache__/
+*.pyc
