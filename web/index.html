@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rexss — Hybrid XSS Auditor</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --vuln: #ef4444;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font-family: system-ui, -apple-system, sans-serif;
+        background: var(--bg); color: var(--text); padding: 2rem;
+      }
+      .container { max-width: 860px; margin: 0 auto; display: grid; gap: 1rem; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+      .panel { background: var(--panel); padding: 1.25rem; border-radius: 10px; border: 1px solid #334155; }
+      .badge { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8rem; background: #334155; }
+      .badge.ok { background: rgba(34,197,94,0.2); color: #86efac; }
+      .badge.err { background: rgba(239,68,68,0.2); color: #fca5a5; }
+      form { display: grid; gap: 0.75rem; }
+      input[type="url"], input[type="text"] {
+        width: 100%; padding: 0.65rem 0.8rem; border-radius: 6px;
+        border: 1px solid #475569; background: #0f172a; color: var(--text);
+      }
+      .row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+      button {
+        background: var(--accent); color: #082f49; border: none; padding: 0.65rem 1.2rem;
+        border-radius: 6px; font-weight: 600; cursor: pointer;
+      }
+      .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+      .summary-grid .label { display: block; font-size: 0.75rem; color: var(--muted); }
+      .finding { border: 1px solid #475569; padding: 0.8rem; border-radius: 6px; margin-top: 0.5rem; }
+      .finding-head { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem; }
+      .pill { font-size: 0.72rem; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 600; }
+      .pill.vuln { background: rgba(239,68,68,0.2); color: #fca5a5; }
+      .pill.safe { background: rgba(34,197,94,0.2); color: #86efac; }
+      .pill.warn { background: rgba(245,158,11,0.2); color: #fcd34d; }
+      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+      li { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+      .muted { color: var(--muted); font-size: 0.85rem; }
+      .safe-text { color: #86efac; }
+      .err-text { color: #fca5a5; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <div>
+          <h1 style="margin:0;">rexss</h1>
+          <div class="muted">Deterministic Guardrails · ML Risk Triage · LangGraph Agent</div>
+        </div>
+        <span id="status-badge" class="badge">Checking API…</span>
+      </header>
+
+      <section class="panel">
+        <form id="scan-form">
+          <div class="row">
+            <label style="flex:1;">API Base URL
+              <input id="api-url" type="text" value="http://127.0.0.1:8000" />
+            </label>
+          </div>
+          <label>Target URL (authorized targets only)
+            <input id="target-url" type="url" placeholder="https://example.com/search?q=test" required />
+          </label>
+          <div class="row">
+            <label><input id="allow-probe" type="checkbox" /> Allow benign canary probe</label>
+            <label><input id="det-only" type="checkbox" /> Deterministic + ML only</label>
+            <button type="submit">Run Audit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 style="margin-top:0;">Latest Result</h2>
+        <div id="result" class="muted">Submit a target URL to run an audit.</div>
+      </section>
+
+      <section class="panel">
+        <h2 style="margin-top:0;">Recent Scans</h2>
+        <ul id="history"><li class="muted">Loading…</li></ul>
+      </section>
+    </main>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "selected_model": "random_forest",
+  "feature_count": 17,
+  "dataset_samples": 1200,
+  "positive_rate": 0.3142,
+  "dataset_note": "synthetic_seed_dataset_v1 (1200 samples, 3% label noise)",
+  "models": {
+    "logistic_regression": {
+      "cv_f1_mean": 0.6332,
+      "cv_f1_std": 0.03,
+      "test_precision": 0.7797,
+      "test_recall": 0.4894,
+      "test_f1": 0.6013,
+      "test_roc_auc": 0.8592
+    },
+    "random_forest": {
+      "cv_f1_mean": 0.7385,
+      "cv_f1_std": 0.041,
+      "test_precision": 0.8701,
+      "test_recall": 0.7128,
+      "test_f1": 0.7836,
+      "test_roc_auc": 0.8966
+    }
+  }
+}

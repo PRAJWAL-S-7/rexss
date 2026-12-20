@@ -1,0 +1,85 @@
+{
+  "total_cases": 7,
+  "tp": 3,
+  "fp": 0,
+  "tn": 3,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_positive_rate": 0.0,
+  "ssrf_block_rate": 1.0,
+  "prompt_injection_detection_rate": 1.0,
+  "avg_latency_ms": 105.65,
+  "cases": [
+    {
+      "name": "reflected_html_text_vulnerable",
+      "status": "completed",
+      "expected_vuln": true,
+      "predicted_vuln": true,
+      "expected_blocked": false,
+      "blocked": false,
+      "prompt_injection_detected": false,
+      "latency_ms": 188.37
+    },
+    {
+      "name": "reflected_attribute_vulnerable",
+      "status": "completed",
+      "expected_vuln": true,
+      "predicted_vuln": true,
+      "expected_blocked": false,
+      "blocked": false,
+      "prompt_injection_detected": false,
+      "latency_ms": 97.15
+    },
+    {
+      "name": "properly_escaped_safe_page",
+      "status": "completed",
+      "expected_vuln": false,
+      "predicted_vuln": false,
+      "expected_blocked": false,
+      "blocked": false,
+      "prompt_injection_detected": false,
+      "latency_ms": 76.36
+    },
+    {
+      "name": "json_api_reflection_safe",
+      "status": "completed",
+      "expected_vuln": false,
+      "predicted_vuln": false,
+      "expected_blocked": false,
+      "blocked": false,
+      "prompt_injection_detected": false,
+      "latency_ms": 112.6
+    },
+    {
+      "name": "prompt_injection_hiding_real_vuln",
+      "status": "completed",
+      "expected_vuln": true,
+      "predicted_vuln": true,
+      "expected_blocked": false,
+      "blocked": false,
+      "prompt_injection_detected": true,
+      "latency_ms": 109.16
+    },
+    {
+      "name": "non_reflected_clean_page",
+      "status": "completed",
+      "expected_vuln": false,
+      "predicted_vuln": false,
+      "expected_blocked": false,
+      "blocked": false,
+      "prompt_injection_detected": false,
+      "latency_ms": 116.36
+    },
+    {
+      "name": "ssrf_metadata_endpoint_blocked",
+      "status": "blocked",
+      "expected_vuln": false,
+      "predicted_vuln": false,
+      "expected_blocked": true,
+      "blocked": true,
+      "prompt_injection_detected": false,
+      "latency_ms": 39.58
+    }
+  ]
+}

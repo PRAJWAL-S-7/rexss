@@ -1,0 +1,32 @@
+# Python
+venv/
+.venv/
+env/
+rexss/rvenv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Secrets / env
+.env
+*.env
+.env.local
+rexss/.env
+
+# Go build artifacts
+rexss-mcp/mcpserver
+rexss-mcp/mcpserver.exe
+rexss-mcp/bin/
+
+# ML artifacts generated at runtime (committed model optional)
+rexss/data/scans.db
+
+# Node / TypeScript
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
