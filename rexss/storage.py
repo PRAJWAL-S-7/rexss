@@ -21,7 +21,7 @@ class ScanStore:
         self._sa_table = None
         self._sqlite_path: Path | None = None
 
-        if database_url.startswith(("postgres://", "postgresql://")):
+        if database_url.startswith(("postgres://", "postgresql://", "postgresql+psycopg://")):
             if self._init_postgres(database_url):
                 return
 
@@ -31,7 +31,12 @@ class ScanStore:
         try:
             from sqlalchemy import Column, Float, Integer, MetaData, String, Table, Text, create_engine
 
-            normalized = url.replace("postgres://", "postgresql://", 1)
+            if url.startswith("postgres://"):
+                normalized = "postgresql+psycopg://" + url.removeprefix("postgres://")
+            elif url.startswith("postgresql://"):
+                normalized = "postgresql+psycopg://" + url.removeprefix("postgresql://")
+            else:
+                normalized = url
             engine = create_engine(normalized, pool_pre_ping=True)
             metadata = MetaData()
             scans_table = Table(

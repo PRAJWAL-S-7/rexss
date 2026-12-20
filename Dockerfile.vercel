@@ -14,7 +14,7 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     REXSS_MCP_BINARY=/usr/local/bin/mcpserver \
-    DATABASE_URL=sqlite:////tmp/rexss_scans.db \
+    REXSS_DEFAULT_SQLITE_PATH=/tmp/rexss_scans.db \
     REXSS_ALLOW_PRIVATE_IPS=false \
     REXSS_ALLOW_ACTIVE_PROBE=false
 

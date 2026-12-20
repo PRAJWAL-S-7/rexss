@@ -20,7 +20,13 @@ ALLOWED_HOSTS = [
     if h.strip()
 ]
 
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{(BASE_DIR / 'data' / 'scans.db').as_posix()}")
+_DEFAULT_SQLITE = os.getenv("REXSS_DEFAULT_SQLITE_PATH") or (BASE_DIR / "data" / "scans.db").as_posix()
+DATABASE_URL = (
+    os.getenv("DATABASE_URL")
+    or os.getenv("DATABASE_URL_POOLED")
+    or os.getenv("POSTGRES_URL")
+    or f"sqlite:///{_DEFAULT_SQLITE}"
+)
 REDIS_URL = os.getenv("REDIS_URL", "")
 CACHE_TTL_SECONDS = int(os.getenv("CACHE_TTL_SECONDS", "300"))
 
