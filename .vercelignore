@@ -1,0 +1,9 @@
+.venv/
+.env
+*.env
+web/node_modules/
+rexss/data/scans.db
+rexss-mcp/mcpserver
+rexss-mcp/mcpserver.exe
+__pycache__/
+.pytest_cache/

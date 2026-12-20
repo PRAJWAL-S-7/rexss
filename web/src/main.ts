@@ -23,6 +23,12 @@ const statusBadge = mustEl<HTMLSpanElement>("status-badge");
 const output = mustEl<HTMLDivElement>("result");
 const historyList = mustEl<HTMLUListElement>("history");
 
+// Use local API port when previewing locally via http.server; use same-origin /api on Vercel.
+const isLocalStatic =
+  (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+  window.location.port === "5173";
+apiInput.value = isLocalStatic ? "http://127.0.0.1:8000" : "/api";
+
 function getClient(): RexssClient {
   return new RexssClient(apiInput.value.trim().replace(/\/$/, ""));
 }
@@ -62,6 +68,15 @@ async function refreshHistory(): Promise<void> {
   }
 }
 
+document.querySelectorAll<HTMLButtonElement>("[data-demo-url]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const demoUrl = btn.getAttribute("data-demo-url");
+    if (!demoUrl) return;
+    targetInput.value = demoUrl;
+    form.requestSubmit();
+  });
+});
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const url = targetInput.value.trim();
@@ -75,7 +90,9 @@ form.addEventListener("submit", async (e) => {
     });
     const findingsHtml =
       result.findings.length === 0
-        ? `<p class="safe-text">No verified XSS findings.</p>`
+        ? `<p class="${result.status === "blocked" ? "muted" : "safe-text"}">${
+            result.status === "blocked" ? "Request blocked before fetch by guardrails." : "No verified XSS findings."
+          }</p>`
         : result.findings
             .map(
               (f) => `
@@ -96,7 +113,7 @@ form.addEventListener("submit", async (e) => {
         <div><span class="label">Status</span><strong>${escapeHtml(result.status)}</strong></div>
         <div><span class="label">CSP Score</span><strong>${result.csp_strength_score}/100</strong></div>
         <div><span class="label">Latency</span><strong>${result.latency_ms.toFixed(1)} ms</strong></div>
-        <div><span class="label">Guardrail Rejected</span><strong>${result.guardrail_audit.findings_rejected}</strong></div>
+        <div><span class="label">Model</span><strong style="font-size:0.8rem;">${escapeHtml(result.model_used)}</strong></div>
       </div>
       ${result.error ? `<p class="err-text">${escapeHtml(result.error)}</p>` : ""}
       ${findingsHtml}

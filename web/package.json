@@ -5,12 +5,12 @@
   "description": "TypeScript dashboard and typed API client for rexss hybrid XSS auditor",
   "type": "module",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node -e \"const fs=require('fs'); fs.copyFileSync('index.html','dist/index.html');\"",
     "typecheck": "tsc --noEmit",
     "cli": "node dist/cli.js"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
+    "@types/node": "^25.10.2",
     "typescript": "^5.6.0"
   }
 }

@@ -21,7 +21,7 @@
         background: var(--bg); color: var(--text); padding: 2rem;
       }
       .container { max-width: 860px; margin: 0 auto; display: grid; gap: 1rem; }
-      header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
       .panel { background: var(--panel); padding: 1.25rem; border-radius: 10px; border: 1px solid #334155; }
       .badge { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8rem; background: #334155; }
       .badge.ok { background: rgba(34,197,94,0.2); color: #86efac; }
@@ -30,12 +30,18 @@
       input[type="url"], input[type="text"] {
         width: 100%; padding: 0.65rem 0.8rem; border-radius: 6px;
         border: 1px solid #475569; background: #0f172a; color: var(--text);
+        margin-top: 0.25rem;
       }
-      .row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+      .row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
       button {
         background: var(--accent); color: #082f49; border: none; padding: 0.65rem 1.2rem;
         border-radius: 6px; font-weight: 600; cursor: pointer;
       }
+      button.ghost {
+        background: transparent; color: var(--text); border: 1px solid #475569;
+        padding: 0.4rem 0.75rem; font-size: 0.82rem; font-weight: 500;
+      }
+      button.ghost:hover { border-color: var(--accent); color: var(--accent); }
       .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
       .summary-grid .label { display: block; font-size: 0.75rem; color: var(--muted); }
       .finding { border: 1px solid #475569; padding: 0.8rem; border-radius: 6px; margin-top: 0.5rem; }
@@ -49,6 +55,10 @@
       .muted { color: var(--muted); font-size: 0.85rem; }
       .safe-text { color: #86efac; }
       .err-text { color: #fca5a5; }
+      @media (max-width: 640px) {
+        .summary-grid { grid-template-columns: repeat(2, 1fr); }
+        body { padding: 1rem; }
+      }
     </style>
   </head>
   <body>
@@ -65,12 +75,17 @@
         <form id="scan-form">
           <div class="row">
             <label style="flex:1;">API Base URL
-              <input id="api-url" type="text" value="http://127.0.0.1:8000" />
+              <input id="api-url" type="text" value="/api" />
             </label>
           </div>
           <label>Target URL (authorized targets only)
-            <input id="target-url" type="url" placeholder="https://example.com/search?q=test" required />
+            <input id="target-url" type="url" placeholder="https://example.com" required />
           </label>
+          <div class="row">
+            <span class="muted">Quick demos:</span>
+            <button type="button" class="ghost" data-demo-url="https://example.com">Passive audit (example.com)</button>
+            <button type="button" class="ghost" data-demo-url="http://169.254.169.254/latest/meta-data/">SSRF guardrail test</button>
+          </div>
           <div class="row">
             <label><input id="allow-probe" type="checkbox" /> Allow benign canary probe</label>
             <label><input id="det-only" type="checkbox" /> Deterministic + ML only</label>
@@ -81,7 +96,7 @@
 
       <section class="panel">
         <h2 style="margin-top:0;">Latest Result</h2>
-        <div id="result" class="muted">Submit a target URL to run an audit.</div>
+        <div id="result" class="muted">Submit a target URL or click a quick demo above to run an audit.</div>
       </section>
 
       <section class="panel">
@@ -89,6 +104,6 @@
         <ul id="history"><li class="muted">Loading…</li></ul>
       </section>
     </main>
-    <script type="module" src="./dist/main.js"></script>
+    <script type="module" src="./main.js"></script>
   </body>
 </html>
