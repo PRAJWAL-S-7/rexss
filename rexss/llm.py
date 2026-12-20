@@ -36,7 +36,11 @@ def build_chat_model(model_override: str | None = None) -> tuple[Any | None, str
     try:
         from langchain.chat_models import init_chat_model
 
-        llm = init_chat_model(spec, temperature=0)
+        kwargs: dict[str, Any] = {}
+        # Models like gemini-3.5-flash-lite enforce fixed sampling defaults and warn if temperature is passed.
+        if not (provider == "google_genai" and "gemini-3.5" in spec.lower()):
+            kwargs["temperature"] = 0
+        llm = init_chat_model(spec, **kwargs)
         return llm, spec
     except Exception as exc:
         return None, f"deterministic-only (LLM init skipped: {exc})"

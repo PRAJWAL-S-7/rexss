@@ -118,3 +118,20 @@ def test_workflow_rejects_hallucination_and_uses_cache(tmp_path: Path):
     second = asyncio.run(pipeline.run("https://93.184.216.34/search?q=hi", allow_active_probe=True))
     assert second["cached"] is True
     assert len(store.list_recent(10)) == 2
+
+
+def test_flatten_message_content_handles_gemini_blocks():
+    from workflow import _extract_json_object, _flatten_message_content
+
+    blocks = [
+        {
+            "type": "text",
+            "text": '```json\n{"findings": [{"input_field": {"name": "q"}, "vulnerability_type": "reflected_xss"}]}\n```',
+            "extras": {"signature": "abc"},
+        }
+    ]
+    text = _flatten_message_content(blocks)
+    parsed = _extract_json_object(text)
+    assert parsed is not None
+    assert len(parsed["findings"]) == 1
+    assert parsed["findings"][0]["input_field"]["name"] == "q"

@@ -67,6 +67,25 @@ def _cache_key(url: str, allow_active_probe: bool, deterministic_only: bool) -> 
     return "rexss:scan:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
 
 
+def _flatten_message_content(content: Any) -> str:
+    """Extract plain text from string or LangChain structured content blocks (e.g. Gemini)."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict) and "text" in item:
+                parts.append(str(item["text"]))
+            else:
+                parts.append(str(item))
+        return "\n".join(parts)
+    if isinstance(content, dict) and "text" in content:
+        return str(content["text"])
+    return str(content)
+
+
 def _extract_json_object(text: str) -> dict[str, Any] | None:
     cleaned = (text or "").strip()
     if cleaned.startswith("```"):
@@ -323,10 +342,8 @@ class ScanPipeline:
                 resp = await llm.ainvoke(prompt, config=config)
             else:
                 resp = await llm.ainvoke(prompt)
-            content = getattr(resp, "content", str(resp))
-            if isinstance(content, list):
-                content = "\n".join(str(c) for c in content)
-            parsed = _extract_json_object(str(content))
+            content = _flatten_message_content(getattr(resp, "content", resp))
+            parsed = _extract_json_object(content)
             if parsed and isinstance(parsed.get("findings"), list):
                 for item in parsed["findings"]:
                     if isinstance(item, dict):
