@@ -36,6 +36,9 @@ try:
 
     LANGGRAPH_AVAILABLE = True
 except ImportError:  # pragma: no cover - minimal env fallback
+    END = None  # type: ignore[assignment]
+    START = None  # type: ignore[assignment]
+    StateGraph = None  # type: ignore[assignment,misc]
     LANGGRAPH_AVAILABLE = False
 
 LOGGER = configure_logging()
@@ -486,6 +489,8 @@ class ScanPipeline:
         return {"final_result": final}
 
     def build_langgraph(self) -> Any:
+        if not LANGGRAPH_AVAILABLE or StateGraph is None:
+            raise RuntimeError("langgraph is not installed in this Python environment")
         graph = StateGraph(ScanState)
         graph.add_node("validate_target", self.node_validate_target)
         graph.add_node("recon_and_parse", self.node_recon_and_parse)

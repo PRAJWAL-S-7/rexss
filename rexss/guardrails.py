@@ -64,7 +64,7 @@ def validate_url(raw_url: str, *, allow_private_ips: bool = False) -> tuple[bool
     except socket.gaierror as exc:
         return False, f"dns resolution failed for '{host}': {exc}"
 
-    ips = {info[4][0] for info in infos if info and info[4]}
+    ips = {str(info[4][0]) for info in infos if info and info[4]}
     if not ips:
         return False, f"no ip addresses resolved for '{host}'"
     for ip_str in ips:

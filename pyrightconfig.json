@@ -1,0 +1,18 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.13",
+  "extraPaths": [
+    "rexss"
+  ],
+  "include": [
+    "rexss",
+    "evals"
+  ],
+  "exclude": [
+    ".venv",
+    "web",
+    "rexss-mcp",
+    "**/__pycache__"
+  ]
+}
